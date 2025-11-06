@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.client.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@shared/*": ["../../packages/shared/src/*"]
+    },
+  }
+}

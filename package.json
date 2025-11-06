@@ -1,0 +1,36 @@
+{
+  "name": "root",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "pnpm": {
+    "node-linker": "hoisted"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "http": "pnpm --filter web-http",
+    "rpc": "pnpm --filter web-rpc",
+    "ui": "pnpm --filter ui",
+    "api": "pnpm --filter api",
+
+    "check": "pnpm biome check . --write",
+    "storybook": "pnpm --filter storybook-doc storybook",
+
+    "generate:openapi": "npx openapi-typescript https://raw.githubusercontent.com/PokeAPI/pokeapi/refs/heads/master/openapi.yml -o ./packages/shared/src/types/pokeApi.d.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@types/react": "19.0.7",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.1",
+    "openapi-typescript": "^7.8.0",
+    "typescript": "^5.8.3"
+  },
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": ["npx biome check --write ."]
+  }
+}
